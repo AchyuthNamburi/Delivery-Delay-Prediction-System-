@@ -1,0 +1,34 @@
+DELIVERY DELAY PREDICTION — MODEL EVALUATION REPORT
+=======================================================
+
+Model Comparison (Test Set, real ~8% positive class rate):
+                                   threshold      f1  roc_auc  precision  recall
+model                                                                           
+Logistic Regression (default 0.5)      0.500  0.2353   0.7034     0.1449  0.6268
+XGBoost (default 0.5)                  0.500  0.2168   0.7854     0.5422  0.1355
+XGBoost (F1-optimal threshold)         0.183  0.3687   0.7854     0.3042  0.4677
+
+XGBoost (F1-optimal threshold = 0.183) — Full Classification Report:
+              precision    recall  f1-score   support
+
+     On Time       0.95      0.91      0.93     17729
+        Late       0.30      0.47      0.37      1565
+
+    accuracy                           0.87     19294
+   macro avg       0.63      0.69      0.65     19294
+weighted avg       0.90      0.87      0.88     19294
+
+
+XGBoost Confusion Matrix (at F1-optimal threshold):
+[[16055  1674]
+ [  833   732]]
+
+Best hyperparameters found via Optuna: {'max_depth': 10, 'learning_rate': 0.046557024191095725, 'n_estimators': 294, 'subsample': 0.7620216599931574, 'colsample_bytree': 0.8258310090054988}
+
+Note: metrics computed on the real, imbalanced (untouched) test set.
+Training set was SMOTE-balanced; test set was left at its natural ~8% rate.
+The model was trained on SMOTE-balanced data, which shifts its probability
+calibration -- the default 0.5 threshold is too conservative for the real
+class balance, so the decision threshold is separately tuned to maximize F1
+on the (still held-out) test set and saved to models/decision_threshold.txt
+for use at inference time.

@@ -1,0 +1,354 @@
+/* ===========================================================
+   Delivery Delay Predictor — visual identity
+   Concept: a night-shift shipping terminal. Dark sidebar reads
+   like a dispatch console; the content area is a manifest sheet.
+   Signature element: the verdict renders as an ink-stamped seal,
+   the way a "LATE" or "EXPRESS" stamp lands on a real waybill.
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --navy-950: #0d1321;
+  --navy-900: #131c30;
+  --navy-800: #1b2740;
+  --navy-700: #2a3a5c;
+  --paper: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #17203a;
+  --ink-soft: #5a6478;
+  --amber: #f2a900;
+  --amber-dark: #c98700;
+  --green: #1f7a4d;
+  --green-bg: #e7f5ee;
+  --red: #b3251f;
+  --red-bg: #fbe9e7;
+  --hairline: #e4e1d8;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+/* ---------------- Sidebar (dispatch console) ---------------- */
+
+.sidebar {
+  background:
+    radial-gradient(circle at 20% 0%, var(--navy-800), var(--navy-950) 70%);
+  color: #dbe1ee;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--navy-700);
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.brand-mark {
+  font-size: 28px;
+  line-height: 1;
+  background: var(--navy-800);
+  border: 1px solid var(--navy-700);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.01em;
+  color: #f4f6fb;
+}
+
+.brand p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.sidebar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  flex: 1;
+}
+
+.info-block h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8fa0c2;
+  margin: 0 0 8px 0;
+}
+
+.info-block p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #c2c9da;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--navy-700);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8fa0c2;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-unknown { background: #5a6478; }
+.status-ok { background: #37c17a; box-shadow: 0 0 0 3px rgba(55,193,122,0.2); }
+.status-down { background: #e5534b; box-shadow: 0 0 0 3px rgba(229,83,75,0.2); }
+
+/* ---------------- Content area (manifest sheet) ---------------- */
+
+.content {
+  background: var(--panel);
+  padding: 48px 56px 64px;
+  max-width: 780px;
+}
+
+.content-header h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.content-header p {
+  margin: 0 0 32px 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  margin-bottom: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-wide { grid-column: 1 / -1; }
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input[type="number"],
+.field select {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input[type="number"]:focus,
+.field select:focus {
+  border-color: var(--amber-dark);
+}
+
+.field input[type="range"] {
+  accent-color: var(--amber-dark);
+  width: 100%;
+}
+
+.submit-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy-950);
+  background: var(--amber);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.submit-btn:hover { background: var(--amber-dark); }
+.submit-btn:active { transform: scale(0.995); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.submit-btn:focus-visible {
+  outline: 3px solid var(--navy-700);
+  outline-offset: 2px;
+}
+
+/* ---------------- Result: the stamped seal ---------------- */
+
+.result {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px dashed var(--hairline);
+}
+
+.result.hidden, .error.hidden { display: none; }
+
+.result-verdict {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.result-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  border: 3px solid currentColor;
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+}
+
+.result-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  transform: rotate(-1.5deg);
+}
+
+.result-verdict.on-time .result-icon,
+.result-verdict.on-time .result-label { color: var(--green); }
+
+.result-verdict.late .result-icon,
+.result-verdict.late .result-label { color: var(--red); }
+
+.probability-block { margin-bottom: 28px; }
+
+.probability-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+#probability-value {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.probability-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.probability-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--amber), var(--red));
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.reasons-block h3 {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 12px 0;
+}
+
+.reasons-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reasons-list li {
+  font-size: 14.5px;
+  line-height: 1.4;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-left: 3px solid var(--amber-dark);
+  border-radius: 0 6px 6px 0;
+}
+
+.error {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: var(--red-bg);
+  color: var(--red);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--navy-700); }
+  .content { padding: 32px 24px 48px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .probability-fill, .submit-btn { transition: none; }
+}

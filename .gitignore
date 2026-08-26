@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+training.log
+data/master.csv
+data/X_*_proc.npy
+data/y_*.csv
+data/raw/
+.DS_Store
